@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "npm run build:contracts && node scripts/build-frontend.js",
+    "build:contracts": "hardhat build",
+    "test": "hardhat test && node --test frontend/recibo.test.js"
   },
   "repository": {
     "type": "git",
@@ -17,15 +19,22 @@
     "url": "https://github.com/arthurtosi/blockchain-donation-traceability/issues"
   },
   "homepage": "https://github.com/arthurtosi/blockchain-donation-traceability#readme",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "viem": "^2.57.17"
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.1.9",
     "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
     "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
     "fallow": "^3.42.0",
-    "forge-std": "github:foundry-rs/forge-std#v1.17.0",
+    "forge-std": "git+https://github.com/foundry-rs/forge-std.git#v1.17.0",
     "hardhat": "^3.21.2",
-    "typescript": "~6.0.3",
-    "viem": "^2.57.17"
+    "typescript": "~6.0.3"
   },
   "type": "module"
 }

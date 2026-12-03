@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+.git/
+.vercel/
+artifacts/
+cache/
+dist/
+frontend/dist/
+ignition/deployments/
+local-data/
+node_modules/
+scripts/api-local.js
+types/

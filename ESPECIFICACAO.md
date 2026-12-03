@@ -31,9 +31,7 @@ A solução é composta por dois tipos de contrato:
 
 > Remover por enquanto e colocar como limitações reconhecidas.
 
-3.5. Administradores de campanha também devem estar cadastrados na fábrica.
-
-> Remover, quem solicita a campanha é o admin, vamos simplificar assim.
+3.5. Somente o dono da fábrica pode cadastrar administradores de campanha, informando o endereço da carteira que receberá o papel.
 
 3.6. O papel do administrador da fábrica se limita a validar identidades e a gerir parâmetros: ele não aloca nem movimenta recursos das campanhas.
 

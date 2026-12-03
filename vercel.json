@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci && npm run build:contracts",
+  "buildCommand": "node scripts/build-frontend.js",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "destination": "/campanhas/", "permanent": false }
+  ]
+}

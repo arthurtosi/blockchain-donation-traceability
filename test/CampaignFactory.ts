@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { network } from "hardhat";
-import { getAddress, parseEther } from "viem";
+import { getAddress, parseEther, zeroAddress } from "viem";
 
 // ProposalStatus no contrato
 const PENDING = 0;
@@ -35,7 +35,7 @@ describe("CampaignFactory", async function () {
       await factory.write.verifyInstitution([inst.account.address]);
     }
     for (const a of [admin1, admin2]) {
-      await factory.write.registerAdmin({ account: a.account });
+      await factory.write.registerAdmin([a.account.address], { account: owner.account });
     }
     return { factory };
   }
@@ -81,6 +81,38 @@ describe("CampaignFactory", async function () {
   // ------------------------------------------------------------------
 
   describe("cadastro de instituições e admins", function () {
+    it("somente o dono cadastra outro endereço como admin", async function () {
+      const factory = await viem.deployContract("CampaignFactory");
+      const admin = getAddress(admin1.account.address);
+
+      await viem.assertions.revertWithCustomError(
+        factory.write.registerAdmin([admin], { account: admin1.account }),
+        factory,
+        "NotOwner",
+      );
+      assert.equal(await factory.read.isRegisteredAdmin([admin]), false);
+
+      await viem.assertions.emitWithArgs(
+        factory.write.registerAdmin([admin], { account: owner.account }),
+        factory,
+        "AdminRegistered",
+        [admin],
+      );
+      assert.equal(await factory.read.isRegisteredAdmin([admin]), true);
+      assert.equal(await factory.read.isRegisteredAdmin([owner.account.address]), false);
+
+      await viem.assertions.revertWithCustomError(
+        factory.write.registerAdmin([admin], { account: owner.account }),
+        factory,
+        "AdminAlreadyRegistered",
+      );
+      await viem.assertions.revertWithCustomError(
+        factory.write.registerAdmin([zeroAddress], { account: owner.account }),
+        factory,
+        "InvalidAddress",
+      );
+    });
+
     it("instituição se cadastra como pendente e o dono verifica", async function () {
       const factory = await viem.deployContract("CampaignFactory");
 
@@ -375,7 +407,7 @@ describe("CampaignFactory", async function () {
       await createCampaign(factory, admin1, [inst1], [parseEther("1")]);
       await createCampaign(factory, admin2, [inst1], [parseEther("1")]);
 
-      await factory.write.registerAdmin({ account: outsider.account });
+      await factory.write.registerAdmin([outsider.account.address], { account: owner.account });
       await factory.write.proposeCampaign(
         [[inst1.account.address], [parseEther("1")]],
         { account: outsider.account },

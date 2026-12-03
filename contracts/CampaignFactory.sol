@@ -146,6 +146,7 @@ contract CampaignFactory {
     error DuplicatedParticipant(address institution);
     error ZeroGoal(address institution);
     error EmptyField();
+    error InvalidAddress();
     error InvalidLimit();
 
     // ------------------------------------------------------------------
@@ -224,11 +225,12 @@ contract CampaignFactory {
         emit InstitutionRevoked(institution, reason);
     }
 
-    /// @notice Cadastro de administrador de campanha (regra 3.5).
-    function registerAdmin() external {
-        require(!isRegisteredAdmin[msg.sender], AdminAlreadyRegistered(msg.sender));
-        isRegisteredAdmin[msg.sender] = true;
-        emit AdminRegistered(msg.sender);
+    /// @notice O dono da fábrica cadastra a carteira de um administrador de campanha.
+    function registerAdmin(address admin) external onlyOwner {
+        require(admin != address(0), InvalidAddress());
+        require(!isRegisteredAdmin[admin], AdminAlreadyRegistered(admin));
+        isRegisteredAdmin[admin] = true;
+        emit AdminRegistered(admin);
     }
 
     // ------------------------------------------------------------------
