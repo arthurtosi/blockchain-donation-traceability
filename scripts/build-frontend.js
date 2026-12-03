@@ -21,5 +21,6 @@ await Promise.all([
     },
   }),
   copyFile("frontend/campanhas/index.html", "dist/campanhas/index.html"),
+  copyFile("frontend/favicon.svg", "dist/favicon.svg"),
   cp("frontend/imagens", "dist/imagens", { recursive: true }),
 ]);
