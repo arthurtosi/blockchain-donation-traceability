@@ -6,6 +6,7 @@
   "scripts": {
     "build": "npm run build:contracts && node scripts/build-frontend.js",
     "build:contracts": "hardhat build",
+    "start": "node scripts/api-local.js",
     "test": "hardhat test && node --test frontend/recibo.test.js"
   },
   "repository": {
