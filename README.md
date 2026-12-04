@@ -52,10 +52,13 @@ contracts/          Contratos Solidity
 frontend/           Interface e lógica do navegador
 api/                Rotas publicadas na Vercel
 scripts/            API, acesso ao banco, build do frontend e servidor local
+test/               Testes de integração TypeScript (node:test + viem)
 ignition/modules/   Módulo Hardhat Ignition (deploy da fábrica)
 ```
 
 Stack: [Hardhat 3](https://hardhat.org/), [`@nomicfoundation/hardhat-toolbox-viem`](https://hardhat.org/docs) e [viem](https://viem.sh/). A interface está em `frontend/campanhas/` e `frontend/campanhas.js`; as telas de gestão estão em `frontend/gestao.js`.
+
+Os testes (`npm test`) sobem uma rede Hardhat isolada, implantam os contratos nela e não usam a Sepolia nem o site local. A execução descrita abaixo continua apontando o frontend e a API para a Sepolia.
 
 ## Configuração
 
